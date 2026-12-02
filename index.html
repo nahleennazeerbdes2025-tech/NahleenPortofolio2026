@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light only" />
-  <meta name="supported-color-schemes" content="light" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="supported-color-schemes" content="dark" />
   <title>Nahleen Khalfay — Creative Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,36 +14,14 @@
   />
   <style>
     /* =========================================
-       GLOBAL ANTI-DARK-MODE LOCK FOR ENTIRE SITE
+       GLOBAL ANTI-INVERSION LOCK
        ========================================= */
     :root {
-      color-scheme: only light !important;
-      forced-color-adjust: none !important;
-
-      --bg-top: #000000;
-      --bg-bottom: #ff6961;
-      --navy-dark: #000b76;
-      --navy-header: #26256d;
-      --cyan-body: #32afd1;
-      --text-light: #ffffff;
-      --text-dark: #0a0a0a;
-
-      --pill-1: #5c2a6b;
-      --pill-2: #507978;
-      --pill-3: #8c4f41;
-      --pill-4: #426378;
-      --pill-5: #eb5ce8;
-
-      --pill-1-active: #b165e2;
-      --pill-2-active: #56d8d4;
-      --pill-3-active: #eb6354;
-      --pill-4-active: #47a8e5;
-      --pill-5-active: #fa94fa;
-
-      --footer-purple: #612673;
-      --footer-purple-glow: #8f39a8;
+      color-scheme: dark;
+      forced-color-adjust: none;
 
       --font-pixel: "Pixelify Sans", "Press Start 2P", monospace;
+      --font-arcade: "Press Start 2P", "Pixelify Sans", monospace;
       --font-card-pixel: "Silkscreen", "Press Start 2P", monospace;
       --font-mono: "Space Mono", monospace;
     }
@@ -55,36 +32,236 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      color-scheme: only light !important;
       forced-color-adjust: none !important;
     }
 
     html {
       scroll-behavior: smooth;
-      background-color: #000000 !important;
+      background-color: #0e1412 !important;
     }
 
     body {
-      background-color: #ff6961 !important;
+      background-color: #0e1412 !important;
       background-image: url("about me back.jpg") !important;
       background-size: cover;
       background-position: center top;
       background-repeat: no-repeat;
-      color: #0a0a0a !important;
-      -webkit-text-fill-color: #0a0a0a;
+      color: #ffffff;
       font-family: var(--font-mono);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
+    body.intro-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
     img,
-    svg,
     canvas {
       filter: none !important;
       mix-blend-mode: normal !important;
     }
 
-    /* Full-width Wrapper */
+    /* =========================================
+       THERMAL RIBBON INTRO GATE (MATCHING REFERENCE PALETTE)
+       ========================================= */
+    .intro-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #090412 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      overflow: hidden;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .intro-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #introBgCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .intro-screen {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 900px;
+      min-height: 76vh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: screenFadeIn 0.35s ease forwards;
+    }
+
+    .intro-screen.active {
+      display: flex;
+    }
+
+    @keyframes screenFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Screen 1: WARNING */
+    .warning-heading {
+      font-family: var(--font-arcade);
+      font-size: clamp(2.1rem, 5.8vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      text-shadow: 0 3px 18px rgba(72, 0, 160, 0.85), 0 0 24px rgba(255, 42, 0, 0.55);
+      margin-bottom: 24px;
+    }
+
+    .warning-copy {
+      font-family: var(--font-mono);
+      font-size: clamp(0.84rem, 1.72vw, 1.12rem);
+      font-weight: 700;
+      line-height: 1.56;
+      color: #120818 !important;
+      -webkit-text-fill-color: #120818 !important;
+      text-shadow: 0 1px 10px rgba(255, 244, 214, 0.85), 0 0 18px rgba(255, 165, 44, 0.5);
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .warning-subcopy {
+      font-family: var(--font-mono);
+      font-size: clamp(0.9rem, 1.85vw, 1.2rem);
+      font-weight: 700;
+      color: #120818 !important;
+      -webkit-text-fill-color: #120818 !important;
+      text-shadow: 0 1px 10px rgba(255, 244, 214, 0.85);
+      margin-bottom: 26px;
+    }
+
+    .press-start-btn {
+      align-self: center;
+      margin: 0 auto;
+      background: transparent !important;
+      border: none !important;
+      font-family: var(--font-arcade);
+      font-size: clamp(1.15rem, 2.6vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      text-shadow: 0 3px 16px rgba(90, 0, 180, 0.9), 0 0 20px rgba(255, 60, 0, 0.65);
+      cursor: pointer;
+      padding: 12px 22px;
+      animation: arcadeBlink 1.15s infinite;
+      transition: transform 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .press-start-btn:hover,
+    .press-start-btn:focus-visible {
+      animation: none;
+      transform: scale(1.08);
+      text-shadow: 0 0 24px rgba(255, 255, 255, 0.95);
+      outline: none;
+    }
+
+    @keyframes arcadeBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.42; }
+    }
+
+    /* Screen 2: CONTINUE? */
+    .continue-title {
+      font-family: var(--font-arcade);
+      font-size: clamp(1.9rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      text-shadow: 0 4px 18px rgba(80, 0, 180, 0.85), 0 0 22px rgba(255, 45, 0, 0.55);
+      margin-bottom: 30px;
+    }
+
+    .yes-btn {
+      background: transparent !important;
+      border: none !important;
+      font-family: var(--font-arcade);
+      font-size: clamp(1.75rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #120818 !important;
+      -webkit-text-fill-color: #120818 !important;
+      text-shadow: 0 2px 14px rgba(255, 244, 214, 0.9), 0 0 22px rgba(255, 165, 44, 0.65);
+      cursor: pointer;
+      padding: 14px 28px;
+      margin-bottom: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .yes-btn:hover,
+    .yes-btn:focus-visible {
+      transform: scale(1.1);
+      text-shadow: 0 0 26px rgba(255, 255, 255, 0.95);
+      outline: none;
+    }
+
+    .yes-arrow {
+      display: inline-block;
+      animation: arrowNudge 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes arrowNudge {
+      from { transform: translateX(-4px); }
+      to { transform: translateX(6px); }
+    }
+
+    .no-option-note {
+      font-family: var(--font-arcade);
+      font-size: clamp(1.05rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 3px;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      text-shadow: 0 4px 18px rgba(80, 0, 180, 0.85), 0 0 20px rgba(255, 45, 0, 0.55);
+      max-width: 820px;
+    }
+
+    /* Screen 3: LOADING... */
+    .loading-title {
+      font-family: var(--font-arcade);
+      font-size: clamp(1.9rem, 5.2vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: #120818 !important;
+      -webkit-text-fill-color: #120818 !important;
+      text-shadow: 0 2px 16px rgba(255, 244, 214, 0.9), 0 0 24px rgba(255, 165, 44, 0.65);
+    }
+
+    /* =========================================
+       PORTFOLIO WRAPPER
+       ========================================= */
     .portfolio-page {
       width: 100%;
       background-color: transparent !important;
@@ -125,7 +302,7 @@
       width: 148px;
       height: 172px;
       aspect-ratio: 148 / 172;
-      background-color: #1e1e1e !important;
+      background-color: #1e1e1e;
       overflow: hidden;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       opacity: 0;
@@ -213,7 +390,7 @@
     .card-5 {
       right: 11%;
       top: 110px;
-      background-color: #ffffff !important;
+      background-color: #ffffff;
       --rot: 38deg;
       --start-x: 260px;
       --start-y: 140px;
@@ -223,7 +400,7 @@
     }
 
     /* =========================================
-       CENTERPIECE CD DISC (CANVAS-DRAWN SO DARK MODE CANNOT INVERT IT)
+       CENTERPIECE CD DISC (100% CANVAS-RENDERED)
        ========================================= */
     .cd-container {
       position: absolute;
@@ -238,130 +415,38 @@
       height: 620px;
       border-radius: 50%;
       position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 40px 44px 36px;
-      background-color: transparent !important;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
       overflow: hidden;
-      isolation: isolate;
     }
 
-    .cd-canvas-surface {
+    .cd-canvas-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       border-radius: 50%;
+      display: block;
+      pointer-events: none;
+    }
+
+    #topCdSpinCanvas {
       transform: rotate(var(--cd-rot, 0deg));
       transition: transform 0.08s linear;
       will-change: transform;
       z-index: 1;
-      pointer-events: none;
     }
 
-    .cd-top-text {
-      text-align: center;
+    #topCdStaticCanvas {
       z-index: 2;
-      margin-top: 2px;
-      max-width: 390px;
     }
 
-    .cd-year {
-      display: block;
-      font-family: var(--font-pixel);
-      font-size: 2.35rem;
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: 3px;
-      color: #0a0a0a !important;
-      -webkit-text-fill-color: #0a0a0a !important;
-      margin-bottom: 6px;
-    }
-
-    .cd-title {
-      font-family: var(--font-pixel);
-      font-size: 2.65rem;
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: 3px;
-      color: #0a0a0a !important;
-      -webkit-text-fill-color: #0a0a0a !important;
-    }
-
-    .cd-middle-row {
+    .sr-only {
       position: absolute;
-      top: 50%;
-      left: 0;
-      right: 0;
-      transform: translateY(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 38px;
-      z-index: 2;
-    }
-
-    .cd-name-left,
-    .cd-name-right {
-      font-family: var(--font-mono);
-      font-size: 1.75rem;
-      font-weight: 400;
-      color: #0a0a0a !important;
-      -webkit-text-fill-color: #0a0a0a !important;
-    }
-
-    .cd-center-ring {
-      width: 224px;
-      height: 224px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(185, 198, 208, 0.72), rgba(165, 180, 192, 0.72)) !important;
-      border: 4px solid #6b7b88 !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.25);
-    }
-
-    .cd-inner-ring {
-      width: 164px;
-      height: 164px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(242, 247, 251, 0.9), rgba(235, 242, 247, 0.9)) !important;
-      border: 2px solid rgba(120, 135, 145, 0.5) !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cd-hole {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ffffff, #ffffff) !important;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-
-    .cd-curved-text {
-      position: absolute;
-      bottom: 42px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 480px;
-      height: 170px;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .cd-curved-text text {
-      font-family: var(--font-pixel);
-      font-size: 44px;
-      font-weight: 700;
-      fill: #0a0a0a !important;
-      color: #0a0a0a !important;
-      letter-spacing: 5px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
     }
 
     /* =========================================
@@ -384,7 +469,8 @@
     }
 
     .portrait-frame {
-      background: linear-gradient(135deg, #000b76, #000b76) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23000b76'/%3E%3C/svg%3E") !important;
+      background-size: cover !important;
       padding: 24px;
       width: 100%;
       max-width: 310px;
@@ -401,7 +487,8 @@
     }
 
     .bio-box {
-      background: linear-gradient(135deg, #000b76, #000b76) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23000b76'/%3E%3C/svg%3E") !important;
+      background-size: cover !important;
       color: #ffffff !important;
       -webkit-text-fill-color: #ffffff !important;
       padding: 32px 36px;
@@ -440,7 +527,8 @@
     }
 
     .card-header {
-      background: linear-gradient(135deg, #26256d, #26256d) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%2326256d'/%3E%3C/svg%3E") !important;
+      background-size: cover !important;
       color: #ffffff !important;
       -webkit-text-fill-color: #ffffff !important;
       padding: 22px 28px;
@@ -479,7 +567,8 @@
     }
 
     .card-body {
-      background: linear-gradient(135deg, #32afd1, #32afd1) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%2332afd1'/%3E%3C/svg%3E") !important;
+      background-size: cover !important;
       color: #0a0a0a !important;
       -webkit-text-fill-color: #0a0a0a !important;
       padding: 30px 28px;
@@ -530,7 +619,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #111111, #111111) !important;
+      background-color: #111111;
     }
 
     .software-icon img {
@@ -619,19 +708,7 @@
       .cd-disc {
         width: 400px;
         height: 400px;
-        padding: 26px 24px 22px;
       }
-
-      .cd-top-text { max-width: 260px; }
-      .cd-year { font-size: 1.5rem; margin-bottom: 4px; }
-      .cd-title { font-size: 1.7rem; line-height: 1.12; }
-      .cd-middle-row { padding: 0 24px; }
-      .cd-name-left, .cd-name-right { font-size: 1.1rem; }
-      .cd-center-ring { width: 144px; height: 144px; }
-      .cd-inner-ring { width: 104px; height: 104px; }
-      .cd-hole { width: 48px; height: 48px; }
-      .cd-curved-text { width: 310px; height: 110px; bottom: 26px; }
-      .cd-curved-text text { font-size: 30px; }
 
       .content-section {
         padding: 230px 24px 64px;
@@ -700,19 +777,7 @@
       .cd-disc {
         width: 310px;
         height: 310px;
-        padding: 20px 16px 16px;
       }
-
-      .cd-top-text { max-width: 205px; }
-      .cd-year { font-size: 1.15rem; margin-bottom: 3px; }
-      .cd-title { font-size: 1.32rem; line-height: 1.1; letter-spacing: 2px; }
-      .cd-middle-row { padding: 0 18px; }
-      .cd-name-left, .cd-name-right { font-size: 0.9rem; }
-      .cd-center-ring { width: 108px; height: 108px; border-width: 3px; }
-      .cd-inner-ring { width: 78px; height: 78px; }
-      .cd-hole { width: 36px; height: 36px; }
-      .cd-curved-text { width: 240px; height: 85px; bottom: 20px; }
-      .cd-curved-text text { font-size: 29px; letter-spacing: 3px; }
 
       .content-section {
         padding: 185px 18px 48px;
@@ -820,21 +885,22 @@
       font-size: 1.25rem;
       font-weight: 700;
       white-space: nowrap;
+      background-size: cover !important;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       transform: rotate(var(--pill-rot, 0deg)) scale(1);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, filter 0.25s ease, opacity 0.45s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease, opacity 0.45s ease;
       z-index: 3;
     }
 
     .pill-1 {
-      background: linear-gradient(135deg, #5c2a6b, #5c2a6b) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%235c2a6b'/%3E%3C/svg%3E") !important;
       top: 0px;
       left: 36%;
       --pill-rot: 10deg;
     }
 
     .pill-2 {
-      background: linear-gradient(135deg, #507978, #507978) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23507978'/%3E%3C/svg%3E") !important;
       top: 18px;
       left: 7%;
       padding: 18px 46px;
@@ -842,7 +908,7 @@
     }
 
     .pill-3 {
-      background: linear-gradient(135deg, #8c4f41, #8c4f41) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%238c4f41'/%3E%3C/svg%3E") !important;
       top: 122px;
       left: 25%;
       padding: 18px 42px;
@@ -850,7 +916,7 @@
     }
 
     .pill-4 {
-      background: linear-gradient(135deg, #426378, #426378) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23426378'/%3E%3C/svg%3E") !important;
       top: 238px;
       left: 3%;
       padding: 18px 38px;
@@ -858,7 +924,7 @@
     }
 
     .pill-5 {
-      background: linear-gradient(135deg, #eb5ce8, #eb5ce8) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23eb5ce8'/%3E%3C/svg%3E") !important;
       top: 342px;
       left: 15%;
       padding: 18px 42px;
@@ -873,35 +939,34 @@
 
     .pill-1.active,
     .pill-1:hover {
-      background: linear-gradient(135deg, #b165e2, #b165e2) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23b165e2'/%3E%3C/svg%3E") !important;
       box-shadow: 0 0 24px #b165e2, 0 0 52px rgba(177, 101, 226, 0.95);
     }
 
     .pill-2.active,
     .pill-2:hover {
-      background: linear-gradient(135deg, #56d8d4, #56d8d4) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%2356d8d4'/%3E%3C/svg%3E") !important;
       box-shadow: 0 0 24px #56d8d4, 0 0 52px rgba(86, 216, 212, 0.95);
     }
 
     .pill-3.active,
     .pill-3:hover {
-      background: linear-gradient(135deg, #eb6354, #eb6354) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23eb6354'/%3E%3C/svg%3E") !important;
       box-shadow: 0 0 24px #eb6354, 0 0 52px rgba(235, 99, 84, 0.95);
     }
 
     .pill-4.active,
     .pill-4:hover {
-      background: linear-gradient(135deg, #47a8e5, #47a8e5) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%2347a8e5'/%3E%3C/svg%3E") !important;
       box-shadow: 0 0 24px #47a8e5, 0 0 52px rgba(71, 168, 229, 0.95);
     }
 
     .pill-5.active,
     .pill-5:hover {
-      background: linear-gradient(135deg, #fa94fa, #fa94fa) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23fa94fa'/%3E%3C/svg%3E") !important;
       box-shadow: 0 0 24px #fa94fa, 0 0 52px rgba(250, 148, 250, 1);
     }
 
-    /* Right-Side CD Disc (Canvas-drawn) */
     .index-cd-wrapper {
       position: absolute;
       top: 115px;
@@ -916,46 +981,19 @@
       height: 100%;
       border-radius: 50%;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: transparent !important;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
       overflow: hidden;
-      isolation: isolate;
     }
 
-    .index-cd-ring {
-      position: relative;
+    #indexCdSpinCanvas {
+      transform: rotate(var(--cd-rot, 0deg));
+      transition: transform 0.08s linear;
+      will-change: transform;
+      z-index: 1;
+    }
+
+    #indexCdStaticCanvas {
       z-index: 2;
-      width: 142px;
-      height: 142px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(185, 198, 208, 0.72), rgba(165, 180, 192, 0.72)) !important;
-      border: 3px solid #6b7b88 !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .index-cd-inner {
-      width: 102px;
-      height: 102px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(242, 247, 251, 0.9), rgba(235, 242, 247, 0.9)) !important;
-      border: 1.5px solid rgba(120, 135, 145, 0.5) !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .index-cd-hole {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ffffff, #ffffff) !important;
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.15);
     }
 
     .headline-arrow-row {
@@ -1015,10 +1053,8 @@
       margin-bottom: -158px;
       z-index: 6;
       pointer-events: none;
-    }
-
-    .turn-arrow path {
-      fill: #ffffff !important;
+      object-fit: fill;
+      display: block;
     }
 
     .turn-arrow.slide-left {
@@ -1032,19 +1068,23 @@
       transform: translateX(0);
     }
 
+    /* =========================================
+       CATEGORY BANNERS (SVG DATA-URI LOCKED)
+       ========================================= */
     .category-banner {
       width: 100%;
-      background: linear-gradient(135deg, #612673, #612673) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23612673'/%3E%3C/svg%3E") !important;
+      background-size: cover !important;
       color: #0a0a0a !important;
       -webkit-text-fill-color: #0a0a0a !important;
       padding: 48px 48px 56px;
       position: relative;
       z-index: 4;
-      transition: background 0.45s ease, box-shadow 0.45s ease;
+      transition: box-shadow 0.45s ease;
     }
 
     .category-banner.glow {
-      background: linear-gradient(135deg, #8f39a8, #8f39a8) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%238f39a8'/%3E%3C/svg%3E") !important;
       box-shadow:
         0 -8px 34px rgba(177, 101, 226, 0.85),
         0 10px 44px rgba(177, 101, 226, 0.75),
@@ -1142,10 +1182,6 @@
         right: -2%;
       }
 
-      .index-cd-ring { width: 90px; height: 90px; }
-      .index-cd-inner { width: 64px; height: 64px; }
-      .index-cd-hole { width: 32px; height: 32px; }
-
       .index-headline .line-big { font-size: 2.8rem; }
       .index-headline .line-sub { font-size: 1.75rem; }
 
@@ -1191,10 +1227,6 @@
         top: 84px;
         right: -12px;
       }
-
-      .index-cd-ring { width: 60px; height: 60px; border-width: 2px; }
-      .index-cd-inner { width: 42px; height: 42px; }
-      .index-cd-hole { width: 20px; height: 20px; }
 
       .headline-arrow-row {
         margin-top: 16px;
@@ -1258,16 +1290,17 @@
        ========================================= */
     .recipe-banner {
       width: 100%;
-      background: linear-gradient(135deg, #507978, #507978) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23507978'/%3E%3C/svg%3E") !important;
+      background-size: cover !important;
       color: #0a0a0a !important;
       padding: 48px 48px 56px;
       position: relative;
       z-index: 4;
-      transition: background 0.45s ease, box-shadow 0.45s ease;
+      transition: box-shadow 0.45s ease;
     }
 
     .recipe-banner.glow {
-      background: linear-gradient(135deg, #56d8d4, #56d8d4) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%2356d8d4'/%3E%3C/svg%3E") !important;
       box-shadow:
         0 -8px 34px rgba(86, 216, 212, 0.85),
         0 10px 44px rgba(86, 216, 212, 0.75),
@@ -1377,16 +1410,17 @@
        ========================================= */
     .campaign-banner {
       width: 100%;
-      background: linear-gradient(135deg, #8c4f41, #8c4f41) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%238c4f41'/%3E%3C/svg%3E") !important;
+      background-size: cover !important;
       color: #0a0a0a !important;
       padding: 48px 48px 56px;
       position: relative;
       z-index: 4;
-      transition: background 0.45s ease, box-shadow 0.45s ease;
+      transition: box-shadow 0.45s ease;
     }
 
     .campaign-banner.glow {
-      background: linear-gradient(135deg, #eb6354, #eb6354) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23eb6354'/%3E%3C/svg%3E") !important;
       box-shadow:
         0 -8px 34px rgba(235, 99, 84, 0.85),
         0 10px 44px rgba(235, 99, 84, 0.75),
@@ -1496,16 +1530,17 @@
        ========================================= */
     .play-banner {
       width: 100%;
-      background: linear-gradient(135deg, #426378, #426378) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23426378'/%3E%3C/svg%3E") !important;
+      background-size: cover !important;
       color: #0a0a0a !important;
       padding: 48px 48px 56px;
       position: relative;
       z-index: 4;
-      transition: background 0.45s ease, box-shadow 0.45s ease;
+      transition: box-shadow 0.45s ease;
     }
 
     .play-banner.glow {
-      background: linear-gradient(135deg, #47a8e5, #47a8e5) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%2347a8e5'/%3E%3C/svg%3E") !important;
       box-shadow:
         0 -8px 34px rgba(71, 168, 229, 0.85),
         0 10px 44px rgba(71, 168, 229, 0.75),
@@ -1615,16 +1650,17 @@
        ========================================= */
     .insta-banner {
       width: 100%;
-      background: linear-gradient(135deg, #eb5ce8, #eb5ce8) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23eb5ce8'/%3E%3C/svg%3E") !important;
+      background-size: cover !important;
       color: #0a0a0a !important;
       padding: 48px 48px 56px;
       position: relative;
       z-index: 4;
-      transition: background 0.45s ease, box-shadow 0.45s ease;
+      transition: box-shadow 0.45s ease;
     }
 
     .insta-banner.glow {
-      background: linear-gradient(135deg, #fa94fa, #fa94fa) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23fa94fa'/%3E%3C/svg%3E") !important;
       box-shadow:
         0 -8px 34px rgba(250, 148, 250, 0.9),
         0 10px 44px rgba(250, 148, 250, 0.8),
@@ -1695,14 +1731,15 @@
       flex-direction: column;
       gap: 18px;
       position: relative;
+      background-size: cover !important;
     }
 
     .insta-strip-top {
-      background: linear-gradient(135deg, #f45b9b, #f45b9b) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23f45b9b'/%3E%3C/svg%3E") !important;
     }
 
     .insta-strip-bottom {
-      background: linear-gradient(135deg, #f68cb4, #f68cb4) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23f68cb4'/%3E%3C/svg%3E") !important;
     }
 
     .insta-track {
@@ -1733,7 +1770,7 @@
       flex: 0 0 auto;
       width: 360px;
       aspect-ratio: 4 / 5;
-      background-color: #111111 !important;
+      background-color: #111111;
       overflow: hidden;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -1776,7 +1813,8 @@
     }
 
     .insta-nav-btn {
-      background: linear-gradient(135deg, #0a0a0a, #0a0a0a) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%230a0a0a'/%3E%3C/svg%3E") !important;
+      background-size: cover !important;
       color: #ffffff !important;
       -webkit-text-fill-color: #ffffff !important;
       border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
@@ -1790,7 +1828,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.22s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .insta-nav-btn:hover {
@@ -1799,7 +1837,7 @@
     }
 
     .insta-nav-btn.glow {
-      background: linear-gradient(135deg, #fa94fa, #fa94fa) !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23fa94fa'/%3E%3C/svg%3E") !important;
       color: #0a0a0a !important;
       -webkit-text-fill-color: #0a0a0a !important;
       border-color: #ffffff !important;
@@ -2009,7 +2047,47 @@
     }
   </style>
 </head>
-<body>
+<body class="intro-locked">
+  <!-- =========================================
+       3-STEP INTRO GATE (VIOLET -> RED -> ORANGE -> CREAM WAVE)
+       ========================================= -->
+  <div id="introGate" class="intro-gate" role="dialog" aria-modal="true" aria-label="Portfolio Intro">
+    <canvas id="introBgCanvas" aria-hidden="true"></canvas>
+
+    <!-- Step 1: WARNING -->
+    <div id="screenWarning" class="intro-screen active">
+      <h2 class="warning-heading">WARNING</h2>
+      <p class="warning-copy">
+        The contents of this portfolio were created past 2:00 AM,<br />
+        on an empty battery and a completely drained brain.<br />
+        A few side effects have been noted that should be taken into consideration.<br />
+        Symptoms have been reported as the following:<br />
+        sudden bursts of inspiration, uncontrollable scrolling, pixel-induced nostalgia,<br />
+        and questionable late-night design decisions that somehow worked.<br />
+        Some even reported thoughts of redesigning their entire brand identity.<br />
+        Others reported they [and I quote]<br />
+        “have no idea how they pulled off those keyframes at 3 AM.”<br />
+        These warnings should not be taken lightly.
+      </p>
+      <p class="warning-subcopy">Please, scroll responsibly.</p>
+      <button type="button" id="pressStartBtn" class="press-start-btn">PRESS START</button>
+    </div>
+
+    <!-- Step 2: CONTINUE? -->
+    <div id="screenContinue" class="intro-screen">
+      <h2 class="continue-title">CONTINUE?</h2>
+      <button type="button" id="yesBtn" class="yes-btn">
+        <span class="yes-arrow">&#9654;</span> YES
+      </button>
+      <p class="no-option-note">YOU HAVE NO OTHER<br />OPTION TO PRESS YES</p>
+    </div>
+
+    <!-- Step 3: LOADING... -->
+    <div id="screenLoading" class="intro-screen">
+      <h2 id="loadingText" class="loading-title">LOADING...</h2>
+    </div>
+  </div>
+
   <main class="portfolio-page">
     <!-- Top Dark Split Section + Arc Cards + CD -->
     <header class="hero-section">
@@ -2032,42 +2110,12 @@
         </div>
       </div>
 
-      <!-- Centerpiece CD Disc -->
+      <!-- Centerpiece CD Disc (100% Canvas Layers = 100% Immune to Dark Mode) -->
       <div class="cd-container">
         <div class="cd-disc reveal-item">
-          <!-- HTML5 Canvas Holographic CD Surface (100% Immune to Dark Mode) -->
-          <canvas class="cd-canvas-surface" id="topCdCanvas" width="620" height="620"></canvas>
-
-          <div class="cd-top-text">
-            <span class="cd-year">2026</span>
-            <h1 class="cd-title">CREATIVE<br />PORTOFOLIO</h1>
-          </div>
-
-          <div class="cd-middle-row">
-            <span class="cd-name-left">Nahleen</span>
-            <div class="cd-center-ring">
-              <div class="cd-inner-ring">
-                <div class="cd-hole"></div>
-              </div>
-            </div>
-            <span class="cd-name-right">Khalfay</span>
-          </div>
-
-          <!-- Curved "ABOUT ME" SVG text matching the bottom arc of the CD -->
-          <svg class="cd-curved-text" viewBox="0 0 480 170" aria-label="About Me">
-            <defs>
-              <path
-                id="aboutArc"
-                d="M 55,32 A 195,195 0 0,0 425,32"
-                fill="none"
-              />
-            </defs>
-            <text fill="#0a0a0a">
-              <textPath href="#aboutArc" startOffset="50%" text-anchor="middle" fill="#0a0a0a">
-                ABOUT ME
-              </textPath>
-            </text>
-          </svg>
+          <canvas class="cd-canvas-layer" id="topCdSpinCanvas" width="1240" height="1240"></canvas>
+          <canvas class="cd-canvas-layer" id="topCdStaticCanvas" width="1240" height="1240"></canvas>
+          <h1 class="sr-only">2026 Creative Portofolio — Nahleen Khalfay — About Me</h1>
         </div>
       </div>
     </header>
@@ -2171,15 +2219,11 @@
           <a href="#play-based-design" class="work-pill pill-4" data-step="4">4.Play-based Design</a>
           <a href="#instagram-posts" class="work-pill pill-5" data-step="5">5.Instagram Postes</a>
 
-          <!-- Right-Side CD Disc -->
+          <!-- Right-Side CD Disc (100% Canvas Layers) -->
           <div class="index-cd-wrapper">
             <div class="index-cd">
-              <canvas class="cd-canvas-surface" id="indexCdCanvas" width="390" height="390"></canvas>
-              <div class="index-cd-ring">
-                <div class="index-cd-inner">
-                  <div class="index-cd-hole"></div>
-                </div>
-              </div>
+              <canvas class="cd-canvas-layer" id="indexCdSpinCanvas" width="780" height="780"></canvas>
+              <canvas class="cd-canvas-layer" id="indexCdStaticCanvas" width="780" height="780"></canvas>
             </div>
           </div>
         </div>
@@ -2193,12 +2237,12 @@
             <span class="line-sub">ABOUT MY WORK</span>
           </h1>
 
-          <svg class="turn-arrow slide-left" viewBox="0 0 620 275" preserveAspectRatio="none" aria-hidden="true">
-            <path
-              d="M 0,16 H 545 V 205 H 592 L 527,275 L 462,205 H 509 V 52 H 0 Z"
-              fill="#ffffff"
-            />
-          </svg>
+          <img
+            class="turn-arrow slide-left"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 275' preserveAspectRatio='none'%3E%3Cpath d='M 0,16 H 545 V 205 H 592 L 527,275 L 462,205 H 509 V 52 H 0 Z' fill='%23ffffff'/%3E%3C/svg%3E"
+            alt=""
+            aria-hidden="true"
+          />
         </div>
       </div>
     </header>
@@ -2418,7 +2462,7 @@
       </div>
 
       <div class="connect-group">
-        <h3 class="connect-heading">See more work</h3>
+        <h3 class="connect-heading">See more of my work</h3>
         <p class="connect-label">Instagram</p>
         <a
           href="https://www.instagram.com/nahleen_vers?rpxt=dXd0aWpsMHdwdDQ3"
@@ -2435,10 +2479,158 @@
 
   <script>
     /* =========================================
-       0. DRAW HOLOGRAPHIC CD SURFACES ON CANVAS
-       (Mobile browsers never invert <canvas> pixels in dark mode)
+       -1. DIAGONAL THERMAL GRADIENT INTRO CANVAS
+       (Black/Violet -> Red -> Orange -> Cream-White)
        ========================================= */
-    function paintHolographicCd(canvasId) {
+    const introGate = document.getElementById("introGate");
+    const introBgCanvas = document.getElementById("introBgCanvas");
+    const screenWarning = document.getElementById("screenWarning");
+    const screenContinue = document.getElementById("screenContinue");
+    const screenLoading = document.getElementById("screenLoading");
+    const pressStartBtn = document.getElementById("pressStartBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const loadingText = document.getElementById("loadingText");
+
+    let introAnimFrame = null;
+    let loadingDotsTimer = null;
+
+    function startReferenceThermalCanvas() {
+      if (!introBgCanvas || !introBgCanvas.getContext) return;
+      const ctx = introBgCanvas.getContext("2d");
+
+      function resizeIntroCanvas() {
+        introBgCanvas.width = Math.max(1, Math.floor(window.innerWidth / 3));
+        introBgCanvas.height = Math.max(1, Math.floor(window.innerHeight / 3));
+      }
+
+      resizeIntroCanvas();
+      window.addEventListener("resize", resizeIntroCanvas);
+
+      // Smooth gradient matching reference image:
+      // 0.00 - 0.16: near-black to deep violet (#080314 -> #6c00ff)
+      // 0.16 - 0.34: electric violet into vivid red (#6c00ff -> #ff0826)
+      // 0.34 - 0.56: red into warm orange-amber (#ff0826 -> #ff7b14)
+      // 0.56 - 0.78: orange-amber into soft cream-white (#ff7b14 -> #fff4d8)
+      // 0.78 - 1.00: cream-white back through orange, red, and violet (#fff4d8 -> #6c00ff)
+      function sampleBandColor(pos) {
+        const p = ((pos % 1) + 1) % 1;
+        if (p < 0.14) {
+          const k = p / 0.14;
+          return [8 + k * 96, 3, 20 + k * 235];
+        } else if (p < 0.28) {
+          const k = (p - 0.14) / 0.14;
+          return [104 + k * 151, 3 + k * 5, 255 - k * 217];
+        } else if (p < 0.46) {
+          const k = (p - 0.28) / 0.18;
+          return [255, 8 + k * 116, 38 - k * 18];
+        } else if (p < 0.64) {
+          const k = (p - 0.46) / 0.18;
+          return [255, 124 + k * 120, 20 + k * 196];
+        } else if (p < 0.78) {
+          const k = (p - 0.64) / 0.14;
+          return [255, 244 - k * 124, 216 - k * 196];
+        } else if (p < 0.90) {
+          const k = (p - 0.78) / 0.12;
+          return [255 - k * 145, 120 - k * 116, 20 + k * 235];
+        } else {
+          const k = (p - 0.90) / 0.10;
+          return [110 - k * 98, 4, 255 - k * 215];
+        }
+      }
+
+      let t = 0;
+      function renderWave() {
+        if (!introGate || introGate.classList.contains("hidden")) return;
+        const w = introBgCanvas.width;
+        const h = introBgCanvas.height;
+        const img = ctx.createImageData(w, h);
+        const data = img.data;
+
+        for (let y = 0; y < h; y++) {
+          const ny = y / h;
+          for (let x = 0; x < w; x++) {
+            const nx = x / w;
+
+            // Gentle diagonal tilt and soft organic wave drift matching the reference image
+            const diagonalCoord =
+              ny * 1.15 +
+              (nx - 0.5) * 0.24 +
+              Math.sin(nx * 3.1 + ny * 2.2 + t * 0.55) * 0.045;
+
+            const [r, g, b] = sampleBandColor(diagonalCoord - t * 0.06);
+
+            const idx = (y * w + x) * 4;
+            data[idx] = Math.min(255, Math.max(0, r));
+            data[idx + 1] = Math.min(255, Math.max(0, g));
+            data[idx + 2] = Math.min(255, Math.max(0, b));
+            data[idx + 3] = 255;
+          }
+        }
+
+        ctx.putImageData(img, 0, 0);
+        t += 0.02;
+        introAnimFrame = requestAnimationFrame(renderWave);
+      }
+
+      renderWave();
+    }
+
+    function showIntroScreen(targetScreen) {
+      [screenWarning, screenContinue, screenLoading].forEach(function (scr) {
+        if (scr) scr.classList.remove("active");
+      });
+      if (targetScreen) targetScreen.classList.add("active");
+    }
+
+    function launchMainPortfolio() {
+      clearInterval(loadingDotsTimer);
+      window.scrollTo(0, 0);
+      document.body.classList.remove("intro-locked");
+
+      if (introGate) {
+        introGate.classList.add("hidden");
+      }
+
+      if (introAnimFrame) {
+        cancelAnimationFrame(introAnimFrame);
+      }
+
+      if (cdDisc) {
+        setTimeout(function () {
+          cdDisc.classList.add("visible");
+        }, 120);
+      }
+      playCardsConvergeAnimation();
+      revealFromLeftOnScroll();
+      handleIndexScroll();
+      updateAllSectionsOnScroll();
+    }
+
+    if (pressStartBtn) {
+      pressStartBtn.addEventListener("click", function () {
+        showIntroScreen(screenContinue);
+      });
+    }
+
+    if (yesBtn) {
+      yesBtn.addEventListener("click", function () {
+        showIntroScreen(screenLoading);
+        let dotCount = 3;
+        loadingDotsTimer = setInterval(function () {
+          dotCount = (dotCount % 3) + 1;
+          if (loadingText) {
+            loadingText.textContent = "LOADING" + ".".repeat(dotCount);
+          }
+        }, 350);
+
+        setTimeout(launchMainPortfolio, 1800);
+      });
+    }
+
+    /* =========================================
+       0. DRAW BOTH CDS 100% ON CANVAS
+       ========================================= */
+    function drawSpinningCdBase(canvasId) {
       const canvas = document.getElementById(canvasId);
       if (!canvas || !canvas.getContext) return;
       const ctx = canvas.getContext("2d");
@@ -2451,23 +2643,21 @@
       ctx.arc(half, half, half, 0, Math.PI * 2);
       ctx.clip();
 
-      // Conic rainbow reflection
       const conic = ctx.createConicGradient((20 * Math.PI) / 180, half, half);
-      conic.addColorStop(0 / 360, "#d7dde2");
+      conic.addColorStop(0 / 360, "#a8e6cf");
       conic.addColorStop(35 / 360, "#a8e6cf");
       conic.addColorStop(70 / 360, "#ffd3b6");
-      conic.addColorStop(110 / 360, "#dcedc1");
-      conic.addColorStop(150 / 360, "#a8d8ea");
-      conic.addColorStop(190 / 360, "#aa96da");
-      conic.addColorStop(230 / 360, "#fcbad3");
-      conic.addColorStop(270 / 360, "#ffffd2");
-      conic.addColorStop(315 / 360, "#95e1d3");
-      conic.addColorStop(360 / 360, "#d7dde2");
+      conic.addColorStop(110 / 360, "#f5f5bb");
+      conic.addColorStop(150 / 360, "#9cd5ea");
+      conic.addColorStop(190 / 360, "#b69cf1");
+      conic.addColorStop(230 / 360, "#f7a2c3");
+      conic.addColorStop(270 / 360, "#f5f5bb");
+      conic.addColorStop(315 / 360, "#8cf2df");
+      conic.addColorStop(360 / 360, "#a8e6cf");
 
       ctx.fillStyle = conic;
       ctx.fillRect(0, 0, size, size);
 
-      // Glossy diagonal sheen
       const sheen = ctx.createLinearGradient(0, 0, size, size);
       sheen.addColorStop(0, "rgba(255, 255, 255, 0.55)");
       sheen.addColorStop(0.45, "rgba(255, 255, 255, 0.05)");
@@ -2475,7 +2665,6 @@
       ctx.fillStyle = sheen;
       ctx.fillRect(0, 0, size, size);
 
-      // Subtle inner ring highlight
       const ring = ctx.createRadialGradient(half, half, half * 0.33, half, half, half * 0.38);
       ring.addColorStop(0, "rgba(255, 255, 255, 0)");
       ring.addColorStop(0.5, "rgba(255, 255, 255, 0.35)");
@@ -2486,15 +2675,132 @@
       ctx.restore();
     }
 
-    paintHolographicCd("topCdCanvas");
-    paintHolographicCd("indexCdCanvas");
+    function drawCdHub(ctx, half, scale) {
+      ctx.beginPath();
+      ctx.arc(half, half, 112 * scale, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(160, 175, 185, 0.58)";
+      ctx.fill();
+      ctx.lineWidth = 4 * scale;
+      ctx.strokeStyle = "#6b7b88";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(half, half, 82 * scale, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(235, 242, 247, 0.85)";
+      ctx.fill();
+      ctx.lineWidth = 2 * scale;
+      ctx.strokeStyle = "rgba(120, 135, 145, 0.55)";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(half, half, 39 * scale, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+    }
+
+    function drawCurvedBottomText(ctx, text, half, radius, fontSpec) {
+      ctx.save();
+      ctx.font = fontSpec;
+      ctx.fillStyle = "#0a0a0a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      const chars = text.split("");
+      const letterSpacing = 10;
+      const widths = chars.map((c) => ctx.measureText(c).width + letterSpacing);
+      const totalArcWidth = widths.reduce((a, b) => a + b, 0) - letterSpacing;
+      const totalAngle = totalArcWidth / radius;
+
+      let currentAngle = Math.PI / 2 + totalAngle / 2;
+
+      chars.forEach((ch, idx) => {
+        const w = widths[idx] - letterSpacing;
+        const charAngle = w / radius;
+        const midAngle = currentAngle - charAngle / 2;
+
+        const x = half + radius * Math.cos(midAngle);
+        const y = half + radius * Math.sin(midAngle);
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(midAngle - Math.PI / 2);
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+
+        currentAngle -= (w + letterSpacing) / radius;
+      });
+
+      ctx.restore();
+    }
+
+    function drawTopCdOverlay() {
+      const canvas = document.getElementById("topCdStaticCanvas");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const half = size / 2;
+      const scale = size / 620;
+
+      ctx.clearRect(0, 0, size, size);
+      drawCdHub(ctx, half, scale);
+
+      ctx.fillStyle = "#0a0a0a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+
+      ctx.font = `700 ${38 * scale}px "Pixelify Sans", "Press Start 2P", monospace`;
+      ctx.fillText("2026", half, 42 * scale);
+
+      ctx.font = `700 ${42 * scale}px "Pixelify Sans", "Press Start 2P", monospace`;
+      ctx.fillText("CREATIVE", half, 88 * scale);
+      ctx.fillText("PORTOFOLIO", half, 136 * scale);
+
+      ctx.font = `400 ${28 * scale}px "Space Mono", monospace`;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.fillText("Nahleen", 38 * scale, half);
+      ctx.textAlign = "right";
+      ctx.fillText("Khalfay", (620 - 38) * scale, half);
+
+      drawCurvedBottomText(
+        ctx,
+        "ABOUT ME",
+        half,
+        242 * scale,
+        `700 ${42 * scale}px "Pixelify Sans", "Press Start 2P", monospace`
+      );
+    }
+
+    function drawIndexCdOverlay() {
+      const canvas = document.getElementById("indexCdStaticCanvas");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const half = size / 2;
+      const scale = size / 390;
+
+      ctx.clearRect(0, 0, size, size);
+      drawCdHub(ctx, half, scale * 0.635);
+    }
+
+    function renderAllCds() {
+      drawSpinningCdBase("topCdSpinCanvas");
+      drawTopCdOverlay();
+      drawSpinningCdBase("indexCdSpinCanvas");
+      drawIndexCdOverlay();
+    }
+
+    renderAllCds();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(renderAllCds);
+    }
 
     /* =========================================
        1. HERO ARC CARDS & TOP CD ANIMATIONS
        ========================================= */
     const cards = document.querySelectorAll(".arc-card");
     const cdDisc = document.querySelector(".cd-disc.reveal-item");
-    const cdSpinner = document.getElementById("topCdCanvas");
+    const cdSpinner = document.getElementById("topCdSpinCanvas");
     const sectionItems = document.querySelectorAll(".content-section .reveal-item");
     let settleTimer = null;
     let hasScrolledDownPastHero = false;
@@ -2600,7 +2906,7 @@
       document.querySelector(".pill-5")
     ];
     const pillsStage = document.querySelector(".pills-cd-stage");
-    const indexCdSpinner = document.getElementById("indexCdCanvas");
+    const indexCdSpinner = document.getElementById("indexCdSpinCanvas");
     const slideLeftItems = document.querySelectorAll(".slide-left");
     const categoryBanner = document.querySelector(".category-banner");
 
@@ -2798,14 +3104,7 @@
        5. INITIALIZE & LISTENERS
        ========================================= */
     window.addEventListener("DOMContentLoaded", function () {
-      if (cdDisc) {
-        setTimeout(function () {
-          cdDisc.classList.add("visible");
-        }, 120);
-      }
-
-      playCardsConvergeAnimation();
-      revealFromLeftOnScroll();
+      startReferenceThermalCanvas();
 
       orderedPills.forEach(function (pill, index) {
         if (!pill) return;
@@ -2817,11 +3116,6 @@
           pill.style.opacity = "1";
           pill.style.transform = "";
         }, 120 + index * 110);
-      });
-
-      requestAnimationFrame(function () {
-        handleIndexScroll();
-        updateAllSectionsOnScroll();
       });
     });
 

@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
+  <meta name="theme-color" content="#000000" />
   <title>Nahleen Khalfay — Creative Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,12 +13,14 @@
     href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
   />
-  <!-- starting of the page -->
   <style>
     /* =========================================
-       RESET & VARIABLES
+       GLOBAL ANTI-DARK-MODE LOCK FOR ENTIRE SITE
        ========================================= */
     :root {
+      color-scheme: only light !important;
+      forced-color-adjust: none !important;
+
       --bg-top: #000000;
       --bg-bottom: #ff6961;
       --navy-dark: #000b76;
@@ -23,6 +28,21 @@
       --cyan-body: #32afd1;
       --text-light: #ffffff;
       --text-dark: #0a0a0a;
+
+      --pill-1: #5c2a6b;
+      --pill-2: #507978;
+      --pill-3: #8c4f41;
+      --pill-4: #426378;
+      --pill-5: #eb5ce8;
+
+      --pill-1-active: #b165e2;
+      --pill-2-active: #56d8d4;
+      --pill-3-active: #eb6354;
+      --pill-4-active: #47a8e5;
+      --pill-5-active: #fa94fa;
+
+      --footer-purple: #612673;
+      --footer-purple-glow: #8f39a8;
 
       --font-pixel: "Pixelify Sans", "Press Start 2P", monospace;
       --font-card-pixel: "Silkscreen", "Press Start 2P", monospace;
@@ -35,24 +55,39 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      color-scheme: only light !important;
+      forced-color-adjust: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #000000 !important;
     }
 
     body {
-      background-color: var(--bg-bottom);
-      background-image: url("about me back.jpg");
+      background-color: #ff6961 !important;
+      background-image: url("about me back.jpg") !important;
       background-size: cover;
       background-position: center top;
       background-repeat: no-repeat;
-      color: var(--text-dark);
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a;
       font-family: var(--font-mono);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
+    img,
+    svg,
+    canvas {
+      filter: none !important;
+      mix-blend-mode: normal !important;
+    }
+
     /* Full-width Wrapper */
     .portfolio-page {
       width: 100%;
-      background-color: transparent;
+      background-color: transparent !important;
       position: relative;
       overflow-x: hidden;
     }
@@ -63,8 +98,8 @@
     .hero-section {
       width: 100%;
       height: 620px;
-      background-color: var(--bg-top);
-      background-image: url("welcome back.jpg");
+      background-color: #000000 !important;
+      background-image: url("welcome back.jpg") !important;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -90,7 +125,7 @@
       width: 148px;
       height: 172px;
       aspect-ratio: 148 / 172;
-      background-color: #1e1e1e;
+      background-color: #1e1e1e !important;
       overflow: hidden;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       opacity: 0;
@@ -131,7 +166,6 @@
       display: block;
     }
 
-    /* Desktop Arc Coordinates, Final Angles & Multi-Direction Entrance Offsets */
     .card-1 {
       left: 11%;
       top: 108px;
@@ -179,7 +213,7 @@
     .card-5 {
       right: 11%;
       top: 110px;
-      background-color: #ffffff;
+      background-color: #ffffff !important;
       --rot: 38deg;
       --start-x: 260px;
       --start-y: 140px;
@@ -189,7 +223,7 @@
     }
 
     /* =========================================
-       CENTERPIECE CD DISC
+       CENTERPIECE CD DISC (CANVAS-DRAWN SO DARK MODE CANNOT INVERT IT)
        ========================================= */
     .cd-container {
       position: absolute;
@@ -209,30 +243,18 @@
       align-items: center;
       justify-content: space-between;
       padding: 40px 44px 36px;
+      background-color: transparent !important;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
       overflow: hidden;
+      isolation: isolate;
     }
 
-    /* Spinning CD Disc Surface (rotates independently behind stationary text) */
-    .cd-spinner {
+    .cd-canvas-surface {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
-      background:
-        radial-gradient(circle at center, transparent 34%, rgba(255, 255, 255, 0.35) 35%, transparent 37%),
-        conic-gradient(
-          from 20deg,
-          #d7dde2 0deg,
-          #a8e6cf 35deg,
-          #ffd3b6 70deg,
-          #dcedc1 110deg,
-          #a8d8ea 150deg,
-          #aa96da 190deg,
-          #fcbad3 230deg,
-          #ffffd2 270deg,
-          #95e1d3 315deg,
-          #d7dde2 360deg
-        );
       transform: rotate(var(--cd-rot, 0deg));
       transition: transform 0.08s linear;
       will-change: transform;
@@ -240,20 +262,6 @@
       pointer-events: none;
     }
 
-    .cd-spinner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.55) 0%,
-        rgba(255, 255, 255, 0.05) 45%,
-        rgba(255, 255, 255, 0.4) 100%
-      );
-    }
-
-    /* Stationary Top Header safely contained above the 224px center ring */
     .cd-top-text {
       text-align: center;
       z-index: 2;
@@ -268,7 +276,8 @@
       font-weight: 700;
       line-height: 1.05;
       letter-spacing: 3px;
-      color: var(--text-dark);
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
       margin-bottom: 6px;
     }
 
@@ -278,10 +287,10 @@
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: 3px;
-      color: var(--text-dark);
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
     }
 
-    /* Stationary Middle Row: Nahleen - Ring - Khalfay */
     .cd-middle-row {
       position: absolute;
       top: 50%;
@@ -300,16 +309,16 @@
       font-family: var(--font-mono);
       font-size: 1.75rem;
       font-weight: 400;
-      color: var(--text-dark);
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
     }
 
-    /* Realistic CD Spindle Hub */
     .cd-center-ring {
       width: 224px;
       height: 224px;
       border-radius: 50%;
-      background: rgba(160, 175, 185, 0.55);
-      border: 4px solid #6b7b88;
+      background: linear-gradient(135deg, rgba(185, 198, 208, 0.72), rgba(165, 180, 192, 0.72)) !important;
+      border: 4px solid #6b7b88 !important;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -320,8 +329,8 @@
       width: 164px;
       height: 164px;
       border-radius: 50%;
-      background: rgba(235, 242, 247, 0.78);
-      border: 2px solid rgba(120, 135, 145, 0.5);
+      background: linear-gradient(135deg, rgba(242, 247, 251, 0.9), rgba(235, 242, 247, 0.9)) !important;
+      border: 2px solid rgba(120, 135, 145, 0.5) !important;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -331,11 +340,10 @@
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      background-color: #ffffff;
+      background: linear-gradient(135deg, #ffffff, #ffffff) !important;
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
-    /* Stationary Curved "ABOUT ME" SVG at bottom of CD */
     .cd-curved-text {
       position: absolute;
       bottom: 42px;
@@ -351,7 +359,8 @@
       font-family: var(--font-pixel);
       font-size: 44px;
       font-weight: 700;
-      fill: var(--text-dark);
+      fill: #0a0a0a !important;
+      color: #0a0a0a !important;
       letter-spacing: 5px;
     }
 
@@ -367,7 +376,6 @@
       gap: 56px;
     }
 
-    /* Row 1: Portrait + Bio Box */
     .bio-row {
       display: grid;
       grid-template-columns: 310px 1fr;
@@ -376,7 +384,7 @@
     }
 
     .portrait-frame {
-      background-color: var(--navy-dark);
+      background: linear-gradient(135deg, #000b76, #000b76) !important;
       padding: 24px;
       width: 100%;
       max-width: 310px;
@@ -393,8 +401,9 @@
     }
 
     .bio-box {
-      background-color: var(--navy-dark);
-      color: var(--text-light);
+      background: linear-gradient(135deg, #000b76, #000b76) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
       padding: 32px 36px;
       margin-top: 34px;
       font-family: var(--font-mono);
@@ -403,7 +412,11 @@
       text-align: center;
     }
 
-    /* Row 2: Two-Column Grid for Cards */
+    .bio-box p {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
     .details-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
@@ -421,29 +434,31 @@
       gap: 40px;
     }
 
-    /* Shared Info Card Styling */
     .info-card {
       width: 100%;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
     }
 
     .card-header {
-      background-color: var(--navy-header);
-      color: var(--text-light);
+      background: linear-gradient(135deg, #26256d, #26256d) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
       padding: 22px 28px;
       text-align: center;
     }
 
-    .card-header h2 {
+    .card-header h2,
+    .card-header span {
       font-family: var(--font-card-pixel);
       font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: 2px;
       line-height: 1.25;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
       text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
     }
 
-    /* Two-line staggered header for SOFTWARE PROFICIENCY */
     .software-header h2 {
       display: flex;
       flex-direction: column;
@@ -454,20 +469,22 @@
     .software-header h2 span:first-child {
       align-self: flex-start;
       padding-left: 12px;
+      font-size: 1.38rem;
     }
 
     .software-header h2 span:last-child {
       align-self: flex-end;
       padding-right: 12px;
+      font-size: 1.38rem;
     }
 
     .card-body {
-      background-color: var(--cyan-body);
-      color: var(--text-dark);
+      background: linear-gradient(135deg, #32afd1, #32afd1) !important;
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
       padding: 30px 28px;
     }
 
-    /* Skills List */
     .skills-list {
       list-style: none;
       display: flex;
@@ -476,11 +493,15 @@
       font-family: var(--font-mono);
       font-size: 1.15rem;
       font-weight: 700;
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
     }
 
     .skills-list li {
       position: relative;
       padding-left: 22px;
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
     }
 
     .skills-list li::before {
@@ -488,10 +509,10 @@
       position: absolute;
       left: 0;
       top: -1px;
-      color: var(--text-dark);
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
     }
 
-    /* Software Proficiency Grid */
     .software-grid {
       display: grid;
       grid-template-columns: repeat(3, 76px);
@@ -509,7 +530,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #111111;
+      background: linear-gradient(135deg, #111111, #111111) !important;
     }
 
     .software-icon img {
@@ -519,12 +540,14 @@
       display: block;
     }
 
-    /* Education Card */
-    .education-card .card-body {
+    .education-card .card-body,
+    .education-card .card-body p {
       font-family: var(--font-mono);
       font-size: 1.18rem;
       font-weight: 700;
       line-height: 1.55;
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
     }
 
     .edu-degree {
@@ -545,7 +568,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Red-outlined section: slide in from left on scroll down and settle into layout */
     .content-section .reveal-item {
       opacity: 0;
       transform: translateX(-110px);
@@ -559,7 +581,6 @@
       transform: translateX(0);
     }
 
-    /* Slight stagger for right-side boxes so left box settles first, then right box */
     .content-section .bio-box.reveal-item,
     .content-section .software-card.reveal-item {
       transition-delay: 0.14s;
@@ -569,9 +590,6 @@
       transition-delay: 0.22s;
     }
 
-    /* =========================================
-       RESPONSIVE TABLET & MOBILE SCREENS
-       ========================================= */
     @media (max-width: 900px) {
       .hero-section {
         height: 430px;
@@ -653,7 +671,6 @@
       }
     }
 
-    /* Small Phone Screens (under 520px) */
     @media (max-width: 520px) {
       .hero-section {
         height: 330px;
@@ -716,7 +733,9 @@
         font-size: 1.12rem;
       }
 
-      .software-header h2 {
+      .software-header h2,
+      .software-header h2 span:first-child,
+      .software-header h2 span:last-child {
         font-size: 1.02rem;
       }
 
@@ -741,7 +760,8 @@
         border-radius: 12px;
       }
 
-      .education-card .card-body {
+      .education-card .card-body,
+      .education-card .card-body p {
         font-size: 0.95rem;
       }
     }
@@ -749,28 +769,6 @@
     /* =========================================
        INDEX PAGE STYLES
        ========================================= */
-    :root {
-      --bg-dark: #0e1412;
-      --pill-1: #5c2a6b;
-      --pill-2: #507978;
-      --pill-3: #8c4f41;
-      --pill-4: #426378;
-      --pill-5: #eb5ce8;
-
-      --pill-1-active: #b165e2;
-      --pill-2-active: #56d8d4;
-      --pill-3-active: #eb6354;
-      --pill-4-active: #47a8e5;
-      --pill-5-active: #fa94fa;
-
-      --footer-purple: #612673;
-      --footer-purple-glow: #8f39a8;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
     .index-page {
       width: 100%;
       position: relative;
@@ -780,8 +778,8 @@
     .index-hero {
       width: 100%;
       min-height: 840px;
-      background-color: var(--bg-dark);
-      background-image: url("4e48949f39eee6efb14472298addda17.jpg");
+      background-color: #0e1412 !important;
+      background-image: url("4e48949f39eee6efb14472298addda17.jpg") !important;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -816,7 +814,8 @@
       padding: 18px 36px;
       border-radius: 999px;
       text-decoration: none;
-      color: var(--text-dark);
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
       font-family: var(--font-mono);
       font-size: 1.25rem;
       font-weight: 700;
@@ -828,14 +827,14 @@
     }
 
     .pill-1 {
-      background-color: var(--pill-1);
+      background: linear-gradient(135deg, #5c2a6b, #5c2a6b) !important;
       top: 0px;
       left: 36%;
       --pill-rot: 10deg;
     }
 
     .pill-2 {
-      background-color: var(--pill-2);
+      background: linear-gradient(135deg, #507978, #507978) !important;
       top: 18px;
       left: 7%;
       padding: 18px 46px;
@@ -843,7 +842,7 @@
     }
 
     .pill-3 {
-      background-color: var(--pill-3);
+      background: linear-gradient(135deg, #8c4f41, #8c4f41) !important;
       top: 122px;
       left: 25%;
       padding: 18px 42px;
@@ -851,7 +850,7 @@
     }
 
     .pill-4 {
-      background-color: var(--pill-4);
+      background: linear-gradient(135deg, #426378, #426378) !important;
       top: 238px;
       left: 3%;
       padding: 18px 38px;
@@ -859,7 +858,7 @@
     }
 
     .pill-5 {
-      background-color: var(--pill-5);
+      background: linear-gradient(135deg, #eb5ce8, #eb5ce8) !important;
       top: 342px;
       left: 15%;
       padding: 18px 42px;
@@ -874,34 +873,35 @@
 
     .pill-1.active,
     .pill-1:hover {
-      background-color: var(--pill-1-active) !important;
+      background: linear-gradient(135deg, #b165e2, #b165e2) !important;
       box-shadow: 0 0 24px #b165e2, 0 0 52px rgba(177, 101, 226, 0.95);
     }
 
     .pill-2.active,
     .pill-2:hover {
-      background-color: var(--pill-2-active) !important;
+      background: linear-gradient(135deg, #56d8d4, #56d8d4) !important;
       box-shadow: 0 0 24px #56d8d4, 0 0 52px rgba(86, 216, 212, 0.95);
     }
 
     .pill-3.active,
     .pill-3:hover {
-      background-color: var(--pill-3-active) !important;
+      background: linear-gradient(135deg, #eb6354, #eb6354) !important;
       box-shadow: 0 0 24px #eb6354, 0 0 52px rgba(235, 99, 84, 0.95);
     }
 
     .pill-4.active,
     .pill-4:hover {
-      background-color: var(--pill-4-active) !important;
+      background: linear-gradient(135deg, #47a8e5, #47a8e5) !important;
       box-shadow: 0 0 24px #47a8e5, 0 0 52px rgba(71, 168, 229, 0.95);
     }
 
     .pill-5.active,
     .pill-5:hover {
-      background-color: var(--pill-5-active) !important;
+      background: linear-gradient(135deg, #fa94fa, #fa94fa) !important;
       box-shadow: 0 0 24px #fa94fa, 0 0 52px rgba(250, 148, 250, 1);
     }
 
+    /* Right-Side CD Disc (Canvas-drawn) */
     .index-cd-wrapper {
       position: absolute;
       top: 115px;
@@ -919,45 +919,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      background-color: transparent !important;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
       overflow: hidden;
-    }
-
-    .index-cd-spinner {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at center, transparent 34%, rgba(255, 255, 255, 0.35) 35%, transparent 37%),
-        conic-gradient(
-          from 20deg,
-          #d7dde2 0deg,
-          #a8e6cf 35deg,
-          #ffd3b6 70deg,
-          #dcedc1 110deg,
-          #a8d8ea 150deg,
-          #aa96da 190deg,
-          #fcbad3 230deg,
-          #ffffd2 270deg,
-          #95e1d3 315deg,
-          #d7dde2 360deg
-        );
-      transform: rotate(var(--cd-rot, 0deg));
-      transition: transform 0.08s linear;
-      will-change: transform;
-    }
-
-    .index-cd-spinner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.55) 0%,
-        rgba(255, 255, 255, 0.05) 45%,
-        rgba(255, 255, 255, 0.4) 100%
-      );
+      isolation: isolate;
     }
 
     .index-cd-ring {
@@ -966,8 +931,8 @@
       width: 142px;
       height: 142px;
       border-radius: 50%;
-      background: rgba(160, 175, 185, 0.55);
-      border: 3px solid #6b7b88;
+      background: linear-gradient(135deg, rgba(185, 198, 208, 0.72), rgba(165, 180, 192, 0.72)) !important;
+      border: 3px solid #6b7b88 !important;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -978,8 +943,8 @@
       width: 102px;
       height: 102px;
       border-radius: 50%;
-      background: rgba(235, 242, 247, 0.8);
-      border: 1.5px solid rgba(120, 135, 145, 0.5);
+      background: linear-gradient(135deg, rgba(242, 247, 251, 0.9), rgba(235, 242, 247, 0.9)) !important;
+      border: 1.5px solid rgba(120, 135, 145, 0.5) !important;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -989,7 +954,7 @@
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background-color: #ffffff;
+      background: linear-gradient(135deg, #ffffff, #ffffff) !important;
       box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.15);
     }
 
@@ -1002,9 +967,11 @@
       position: relative;
     }
 
-    .index-headline {
+    .index-headline,
+    .index-headline span {
       font-family: var(--font-pixel);
-      color: var(--text-light);
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
       text-transform: uppercase;
       line-height: 1.08;
       letter-spacing: 3px;
@@ -1050,6 +1017,10 @@
       pointer-events: none;
     }
 
+    .turn-arrow path {
+      fill: #ffffff !important;
+    }
+
     .turn-arrow.slide-left {
       transform: translateX(-120px);
       transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s,
@@ -1063,21 +1034,31 @@
 
     .category-banner {
       width: 100%;
-      background-color: var(--footer-purple);
-      color: var(--text-dark);
+      background: linear-gradient(135deg, #612673, #612673) !important;
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
       padding: 48px 48px 56px;
       position: relative;
       z-index: 4;
-      transition: background-color 0.45s ease, box-shadow 0.45s ease;
+      transition: background 0.45s ease, box-shadow 0.45s ease;
     }
 
     .category-banner.glow {
-      background-color: var(--footer-purple-glow);
+      background: linear-gradient(135deg, #8f39a8, #8f39a8) !important;
       box-shadow:
         0 -8px 34px rgba(177, 101, 226, 0.85),
         0 10px 44px rgba(177, 101, 226, 0.75),
         inset 0 0 36px rgba(250, 148, 250, 0.38);
       z-index: 5;
+    }
+
+    .category-banner *,
+    .recipe-banner *,
+    .campaign-banner *,
+    .play-banner *,
+    .insta-banner * {
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
     }
 
     .category-banner.glow .category-title {
@@ -1277,16 +1258,16 @@
        ========================================= */
     .recipe-banner {
       width: 100%;
-      background-color: #507978;
-      color: #0a0a0a;
+      background: linear-gradient(135deg, #507978, #507978) !important;
+      color: #0a0a0a !important;
       padding: 48px 48px 56px;
       position: relative;
       z-index: 4;
-      transition: background-color 0.45s ease, box-shadow 0.45s ease;
+      transition: background 0.45s ease, box-shadow 0.45s ease;
     }
 
     .recipe-banner.glow {
-      background-color: #56d8d4;
+      background: linear-gradient(135deg, #56d8d4, #56d8d4) !important;
       box-shadow:
         0 -8px 34px rgba(86, 216, 212, 0.85),
         0 10px 44px rgba(86, 216, 212, 0.75),
@@ -1396,16 +1377,16 @@
        ========================================= */
     .campaign-banner {
       width: 100%;
-      background-color: #8c4f41;
-      color: #0a0a0a;
+      background: linear-gradient(135deg, #8c4f41, #8c4f41) !important;
+      color: #0a0a0a !important;
       padding: 48px 48px 56px;
       position: relative;
       z-index: 4;
-      transition: background-color 0.45s ease, box-shadow 0.45s ease;
+      transition: background 0.45s ease, box-shadow 0.45s ease;
     }
 
     .campaign-banner.glow {
-      background-color: #eb6354;
+      background: linear-gradient(135deg, #eb6354, #eb6354) !important;
       box-shadow:
         0 -8px 34px rgba(235, 99, 84, 0.85),
         0 10px 44px rgba(235, 99, 84, 0.75),
@@ -1515,16 +1496,16 @@
        ========================================= */
     .play-banner {
       width: 100%;
-      background-color: #426378;
-      color: #0a0a0a;
+      background: linear-gradient(135deg, #426378, #426378) !important;
+      color: #0a0a0a !important;
       padding: 48px 48px 56px;
       position: relative;
       z-index: 4;
-      transition: background-color 0.45s ease, box-shadow 0.45s ease;
+      transition: background 0.45s ease, box-shadow 0.45s ease;
     }
 
     .play-banner.glow {
-      background-color: #47a8e5;
+      background: linear-gradient(135deg, #47a8e5, #47a8e5) !important;
       box-shadow:
         0 -8px 34px rgba(71, 168, 229, 0.85),
         0 10px 44px rgba(71, 168, 229, 0.75),
@@ -1634,16 +1615,16 @@
        ========================================= */
     .insta-banner {
       width: 100%;
-      background-color: #eb5ce8;
-      color: #0a0a0a;
+      background: linear-gradient(135deg, #eb5ce8, #eb5ce8) !important;
+      color: #0a0a0a !important;
       padding: 48px 48px 56px;
       position: relative;
       z-index: 4;
-      transition: background-color 0.45s ease, box-shadow 0.45s ease;
+      transition: background 0.45s ease, box-shadow 0.45s ease;
     }
 
     .insta-banner.glow {
-      background-color: #fa94fa;
+      background: linear-gradient(135deg, #fa94fa, #fa94fa) !important;
       box-shadow:
         0 -8px 34px rgba(250, 148, 250, 0.9),
         0 10px 44px rgba(250, 148, 250, 0.8),
@@ -1717,11 +1698,11 @@
     }
 
     .insta-strip-top {
-      background-color: #f45b9b;
+      background: linear-gradient(135deg, #f45b9b, #f45b9b) !important;
     }
 
     .insta-strip-bottom {
-      background-color: #f68cb4;
+      background: linear-gradient(135deg, #f68cb4, #f68cb4) !important;
     }
 
     .insta-track {
@@ -1752,7 +1733,7 @@
       flex: 0 0 auto;
       width: 360px;
       aspect-ratio: 4 / 5;
-      background-color: #111111;
+      background-color: #111111 !important;
       overflow: hidden;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -1784,7 +1765,8 @@
       font-family: "Space Mono", monospace;
       font-size: 1.05rem;
       font-weight: 700;
-      color: #0a0a0a;
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
       user-select: none;
     }
 
@@ -1794,9 +1776,10 @@
     }
 
     .insta-nav-btn {
-      background-color: #0a0a0a;
-      color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(135deg, #0a0a0a, #0a0a0a) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
       border-radius: 999px;
       width: 38px;
       height: 38px;
@@ -1807,7 +1790,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.22s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .insta-nav-btn:hover {
@@ -1816,9 +1799,10 @@
     }
 
     .insta-nav-btn.glow {
-      background-color: #fa94fa;
-      color: #0a0a0a;
-      border-color: #ffffff;
+      background: linear-gradient(135deg, #fa94fa, #fa94fa) !important;
+      color: #0a0a0a !important;
+      -webkit-text-fill-color: #0a0a0a !important;
+      border-color: #ffffff !important;
       transform: scale(1.14);
       box-shadow:
         0 0 16px #fa94fa,
@@ -1879,12 +1863,13 @@
     .connect-footer {
       width: 100%;
       min-height: 100vh;
-      background-color: #16091e;
-      background-image: url("endingpart.jpg");
+      background-color: #16091e !important;
+      background-image: url("endingpart.jpg") !important;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      color: #ffffff;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
       padding: 88px 32px 96px;
       display: flex;
       align-items: center;
@@ -1932,7 +1917,8 @@
       font-weight: 700;
       letter-spacing: 3px;
       line-height: 1.3;
-      color: #ffffff;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
       text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
     }
 
@@ -1942,7 +1928,8 @@
       font-weight: 700;
       letter-spacing: 2px;
       line-height: 1.35;
-      color: #ffffff;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
       text-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
     }
 
@@ -1951,7 +1938,8 @@
       font-family: "Space Mono", monospace;
       font-size: 1.55rem;
       font-weight: 700;
-      color: #ffffff;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
       text-decoration: none;
       letter-spacing: 0.5px;
       text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
@@ -1966,7 +1954,8 @@
     }
 
     .connect-link:hover {
-      color: #fa94fa;
+      color: #fa94fa !important;
+      -webkit-text-fill-color: #fa94fa !important;
       transform: translateY(-3px) scale(1.04);
       text-shadow: 0 0 18px rgba(250, 148, 250, 0.9);
     }
@@ -2046,8 +2035,8 @@
       <!-- Centerpiece CD Disc -->
       <div class="cd-container">
         <div class="cd-disc reveal-item">
-          <!-- Rotating CD surface layer -->
-          <div class="cd-spinner"></div>
+          <!-- HTML5 Canvas Holographic CD Surface (100% Immune to Dark Mode) -->
+          <canvas class="cd-canvas-surface" id="topCdCanvas" width="620" height="620"></canvas>
 
           <div class="cd-top-text">
             <span class="cd-year">2026</span>
@@ -2073,8 +2062,8 @@
                 fill="none"
               />
             </defs>
-            <text>
-              <textPath href="#aboutArc" startOffset="50%" text-anchor="middle">
+            <text fill="#0a0a0a">
+              <textPath href="#aboutArc" startOffset="50%" text-anchor="middle" fill="#0a0a0a">
                 ABOUT ME
               </textPath>
             </text>
@@ -2088,7 +2077,6 @@
       <!-- Row 1: Portrait + Bio -->
       <div class="bio-row">
         <div class="portrait-frame reveal-item">
-          <!-- Add your portrait image here -->
           <img src="myface.PNG" alt="Portrait of Nahleen Khalfay" />
         </div>
 
@@ -2132,7 +2120,6 @@
               </h2>
             </div>
             <div class="card-body software-grid">
-              <!-- Add your software icon images here -->
               <div class="software-icon">
                 <img src="adobe-photoshop-logo.png" alt="Adobe Photoshop" />
               </div>
@@ -2187,7 +2174,7 @@
           <!-- Right-Side CD Disc -->
           <div class="index-cd-wrapper">
             <div class="index-cd">
-              <div class="index-cd-spinner"></div>
+              <canvas class="cd-canvas-surface" id="indexCdCanvas" width="390" height="390"></canvas>
               <div class="index-cd-ring">
                 <div class="index-cd-inner">
                   <div class="index-cd-hole"></div>
@@ -2448,11 +2435,66 @@
 
   <script>
     /* =========================================
+       0. DRAW HOLOGRAPHIC CD SURFACES ON CANVAS
+       (Mobile browsers never invert <canvas> pixels in dark mode)
+       ========================================= */
+    function paintHolographicCd(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const half = size / 2;
+
+      ctx.clearRect(0, 0, size, size);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(half, half, half, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Conic rainbow reflection
+      const conic = ctx.createConicGradient((20 * Math.PI) / 180, half, half);
+      conic.addColorStop(0 / 360, "#d7dde2");
+      conic.addColorStop(35 / 360, "#a8e6cf");
+      conic.addColorStop(70 / 360, "#ffd3b6");
+      conic.addColorStop(110 / 360, "#dcedc1");
+      conic.addColorStop(150 / 360, "#a8d8ea");
+      conic.addColorStop(190 / 360, "#aa96da");
+      conic.addColorStop(230 / 360, "#fcbad3");
+      conic.addColorStop(270 / 360, "#ffffd2");
+      conic.addColorStop(315 / 360, "#95e1d3");
+      conic.addColorStop(360 / 360, "#d7dde2");
+
+      ctx.fillStyle = conic;
+      ctx.fillRect(0, 0, size, size);
+
+      // Glossy diagonal sheen
+      const sheen = ctx.createLinearGradient(0, 0, size, size);
+      sheen.addColorStop(0, "rgba(255, 255, 255, 0.55)");
+      sheen.addColorStop(0.45, "rgba(255, 255, 255, 0.05)");
+      sheen.addColorStop(1, "rgba(255, 255, 255, 0.40)");
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, size, size);
+
+      // Subtle inner ring highlight
+      const ring = ctx.createRadialGradient(half, half, half * 0.33, half, half, half * 0.38);
+      ring.addColorStop(0, "rgba(255, 255, 255, 0)");
+      ring.addColorStop(0.5, "rgba(255, 255, 255, 0.35)");
+      ring.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = ring;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.restore();
+    }
+
+    paintHolographicCd("topCdCanvas");
+    paintHolographicCd("indexCdCanvas");
+
+    /* =========================================
        1. HERO ARC CARDS & TOP CD ANIMATIONS
        ========================================= */
     const cards = document.querySelectorAll(".arc-card");
     const cdDisc = document.querySelector(".cd-disc.reveal-item");
-    const cdSpinner = document.querySelector(".cd-spinner");
+    const cdSpinner = document.getElementById("topCdCanvas");
     const sectionItems = document.querySelectorAll(".content-section .reveal-item");
     let settleTimer = null;
     let hasScrolledDownPastHero = false;
@@ -2558,7 +2600,7 @@
       document.querySelector(".pill-5")
     ];
     const pillsStage = document.querySelector(".pills-cd-stage");
-    const indexCdSpinner = document.querySelector(".index-cd-spinner");
+    const indexCdSpinner = document.getElementById("indexCdCanvas");
     const slideLeftItems = document.querySelectorAll(".slide-left");
     const categoryBanner = document.querySelector(".category-banner");
 
